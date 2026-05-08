@@ -132,6 +132,8 @@ Jakob Bernoulli formuló la Ley de los grandes números.
 
  Aquí surge la idea de que los fenómenos aleatorios pueden estudiarse matemáticamente.
 
+tabla 
+
 |  |  |  |  |  |  |  |
 |----------|----------|----------|------------|----------|-----------|----------|
 |  |  |  |  |  |  |  |

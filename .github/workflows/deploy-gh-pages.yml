@@ -1,41 +1,41 @@
-nombre: Autodeploy to GitHub Pages
+name: Autodeploy to GitHub Pages
 
-Sobre:
- Empuja:
- Sucursales:
- - Maestro
+on:
+  push:
+    branches:
+      - master
 
-Empleos:
- Despliegue:
- Funciona: Ubuntu-Latest
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
 
- Pasos:
- - nombre: Código de pago
- Usos: Acciones/checkout@v2
- con:
- profundidad de obtención: 0
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+      with:
+        fetch-depth: 0
 
- - nombre: Configurar Git
- Corre: |
+    - name: Set up Git
+      run: |
         git config --global user.name 'GitHub Actions'
         git config --global user.email 'actions@github.com'
- git remote set-url origin https://x-access-token:${{ secrets. GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
 
- - name: Eliminar rama de páginas gh desde el remoto
- Corre: |
- git push origin --delete gh-pages || Cierto
+    - name: Delete gh-pages branch from remote
+      run: |
+        git push origin --delete gh-pages || true
 
- - nombre: Crear nueva rama gh-pages
- Corre: |
- Git Checkout --huérfanos gh-pages
+    - name: Create new gh-pages branch
+      run: |
+        git checkout --orphan gh-pages
 
- - name: Añadir todos los archivos a gh-pages
- Corre: |
+    - name: Add all files to gh-pages
+      run: |
         git add --all
- git commit -m "Desplegar en gh-pages"
+        git commit -m "Deploy to gh-pages"
 
- - nombre: Push a la rama gh-pages
- Corre: |
- Origen GIT Push GH-Pages --Force
+    - name: Push to gh-pages branch
+      run: |
+        git push origin gh-pages --force
       env:
- GITHUB_TOKEN: ${{ secretos. GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
