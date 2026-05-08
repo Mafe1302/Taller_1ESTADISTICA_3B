@@ -1,0 +1,977 @@
+---
+title: "CONCEPTOS FUNDAMENTALES Y VARIABLES"  # Título principal del documento
+subtitle: "TALLER_1"  # Subtítulo del documento
+date: today  # Fecha actual en formato español
+author:  # Información sobre los autores
+  - name: Yenith Mirena Repizo<br>Yenny Padilla<br>Hanna Saray Bohorquez<br>Maria Fernanda Aponte  # Nombres de los autores, separados por <br> para salto de línea en HTML
+    affiliation: "Escuela Superior de Administracion Publica"  # Afiliación de los autores (nombre de la universidad)
+    affiliation-url: "https://www.esad.edu.co/"  # URL que lleva a la página web de la universidad
+lang: es  # Idioma del documento, en este caso en español
+title-block-banner: "#243f6e"
+format:
+  html:  # Formato de salida en HTML
+    page-layout: full  # Configura el diseño de la página para usar el ancho completo
+    fontsize: 12pt  # Tamaño de la fuente del documento (14 puntos)
+    toc: true  # Activa la tabla de contenido
+    toc-location: right  # Ubicación de la tabla de contenido (a la derecha)
+    number-sections: true  # Activa la numeración de las secciones
+    code-fold: true  # Permite ocultar el código, mostrando solo un resumen con "Ver código"
+    code-summary: "Ver código"  # El texto mostrado para los resúmenes de código oculto
+    html-math-method: katex  # Usa Katex para representar las fórmulas matemáticas en HTML
+    smooth-scroll: true  # Activa el desplazamiento suave al navegar por la página
+    link-external-icon: true  # Muestra un ícono en los enlaces externos
+    link-external-newwindow: true  # Los enlaces externos se abren en una nueva ventana
+    citations-hover: true  # Activa el efecto hover (desplegar) en las citas
+    footnotes-hover: true  # Activa el efecto hover (desplegar) en las notas al pie
+    theme: "dark"  # Opción de tema alternativo con mayor contraste
+    highlight-style: "Monokai"  # Resaltado de código con contraste
+    code-overflow: "scroll"  # Controla desbordamiento de código en pantallas pequeñas
+    favicon: "favicon.ico"  # Favicon para el sitio web
+    background-color: "#EDA698"  # Fondo azul baby para todo el documento
+    text-align: justify  # Alineación justificada para el texto
+    color: "#333333"  # Color del texto (gris oscuro para mejorar la legibilidad)
+    link-color: "#3892f8"  # Color de los enlaces (azul)
+    heading-color: "#3892f8"  # Color de los encabezados (azul)
+editor: visual  # Usa el editor visual para la creación del documento en RStudio
+knitr:
+  opts_chunk:  # Opciones predeterminadas para los bloques de código (chunks) de R
+    message: false  # Mostrar mensajes generados por el código
+    warning: false  # Mostrar advertencias si es necesario
+    fig.align: "center"  # Alinea las figuras generadas al centro
+    fig.width: 6  # Ajusta el tamaño de las figuras a 6 unidades
+    fig.height: 6  # Ajusta la altura de las figuras a 6 unidades
+    out.width: "70%"  # Asegura que las figuras se adapten al 70% del ancho disponible
+---
+
+```{=html}
+<div style="position: absolute; top: 10px; right: 10px;">
+  <img src="Logo Esap.png" alt="Logo Esap" style="width: 150px; height: auto;">
+</div>
+```
+
+```{=html}
+<style type="text/css">
+  body {
+    font-size: 130%;
+    text-align: justify;
+  }
+</style>
+```
+
+# .Cargar paquetes
+
+```{r}
+ipak <- function(pkg){
+  
+  # Definir repositorio CRAN (evita el error del mirror)
+  options(repos = c(CRAN = "https://cloud.r-project.org"))
+  
+  # Identificar paquetes instalados
+  installed <- rownames(installed.packages())
+  
+  # Identificar paquetes faltantes
+  new.pkg <- setdiff(pkg, installed)
+  
+  # Instalar paquetes faltantes
+  if(length(new.pkg) > 0){
+    install.packages(new.pkg, dependencies = TRUE)
+  }
+  
+  # Cargar paquetes sin mostrar mensajes
+  invisible(lapply(pkg, function(p){
+    suppressPackageStartupMessages(
+      library(p, character.only = TRUE)
+    )
+  }))
+}
+
+# Crear la lista de los paquetes a utilizar
+packages <- c("tidyverse", "kableExtra", "psych", "readxl")
+
+# Instalar y cargar los paquetes del listado anterior
+ipak(packages)
+```
+
+# .Historia de la Estadistica
+
+La historia de la estadística es un recorrido largo que va desde el simple conteo en civilizaciones antiguas hasta el análisis de grandes datos en la actualidad. Aquí tienes una explicación clara por etapas:
+
+![](images/clipboard-2811967431.png)
+
+ 1. **Orígenes antiguos (antes del siglo XVII)**
+
+Las primeras formas de estadística no eran matemáticas complejas, sino registros básicos:
+
+En Mesopotamia, Egipto y China se llevaban cuentas de población, impuestos y cosechas.
+
+El Imperio romano realizaba censos para organizar el ejército y cobrar tributos.
+
+En esta etapa, la estadística era principalmente descriptiva y administrativa.
+
+|  |  |  |  |  |  |  |
+|----------|----------|----------|-----------|----------|------------|----------|
+|  |  |  |  |  |  |  |
+|  | **Civilización** |  | **Uso de la estadística** |  | **Finalidad** |  |
+|  |  |  |  |  |  |  |
+|  | Mesopotamia |  | Registro de comercio y agricultura |  | Control económico |  |
+|  |  |  |  |  |  |  |
+|  | Egipto |  | Censos y control de cosechas |  | Organización del Estado |  |
+|  |  |  |  |  |  |  |
+|  | China |  | Conteo de población y soldados |  | Administración imperial |  |
+|  |  |  |  |  |  |  |
+|  | Censo romano |  | Registro de habitantes y riquezas |  | Cobro de impuestos y control militar |  |
+|  |  |  |  |  |  |  |
+
+2\. **Nacimiento de la probabilidad (siglos XVII–XVIII)**
+
+La estadística moderna comienza con el estudio del azar:
+
+Blaise Pascal y Pierre de Fermat desarrollaron la teoría de la probabilidad al analizar juegos de azar.
+
+Jakob Bernoulli formuló la Ley de los grandes números.
+
+ Aquí surge la idea de que los fenómenos aleatorios pueden estudiarse matemáticamente.
+
+tabla 
+
+|  |  |  |  |  |  |  |
+|----------|----------|----------|------------|----------|-----------|----------|
+|  |  |  |  |  |  |  |
+|  | **Época** |  | **Características principales** |  | **Aportes importantes** |  |
+|  |  |  |  |  |  |  |
+|  | Civilizaciones antiguas |  | Registro de población, impuestos y cosechas |  | Nacen los censos y conteos |  |
+|  |  |  |  |  |  |  |
+|  | Edad Media |  | Control de tierras y bienes |  | Registros administrativos |  |
+|  |  |  |  |  |  |  |
+|  | Siglos XVII y XVIII |  | Desarrollo de la probabilidad |  | Estudios sobre juegos de azar |  |
+|  |  |  |  |  |  |  |
+|  | Siglo XIX |  | Aplicación científica |  | Distribución normal y análisis social |  |
+|  |  |  |  |  |  |  |
+|  | Siglo XX |  | Consolidación de la estadística moderna |  | Inferencia estadística y experimentación |  |
+|  |  |  |  |  |  |  |
+|  | Siglo XXI |  | Uso tecnológico y digital |  | Big Data e inteligencia artificial |  |
+|  |  |  |  |  |  |  |
+
+ 3. **Desarrollo científico (siglos XVIII–XIX)**
+
+La estadística se vuelve una herramienta científica:
+
+Carl Friedrich Gauss introduce la distribución normal (campana de Gauss).
+
+Adolphe Quetelet aplica la estadística a fenómenos sociales (como la “media” del ser humano).
+
+ La estadística empieza a utilizarse en astronomía, física y ciencias sociales.
+
+ 4. **Estadística moderna (siglo XX)**
+
+Se consolida como disciplina científica: Ronald A. Fisher desarrolla métodos como el análisis de varianza (ANOVA).
+
+Karl Pearson introduce la correlación y el método estadístico moderno.
+
+ Nacen dos ramas clave:
+
+-  Estadística descriptiva (organiza datos)
+
+-  Estadística inferencial (saca conclusiones)
+
+![](images/clipboard-1937448989.png)
+
+ 5. **Era actual (siglo XXI)**
+
+Hoy la estadística está en el centro de la tecnología:
+
+Uso de Big Data y aprendizaje automático
+
+Aplicaciones en medicina, economía, redes sociales e inteligencia artificial
+
+Procesamiento de enormes volúmenes de información
+
+La estadística es esencial para tomar decisiones basadas en datos.
+
+|     |            |     |                                             |     |
+|-----|------------|-----|---------------------------------------------|-----|
+|     |            |     |                                             |     |
+|     | **Área**   |     | **Aplicación**                              |     |
+|     |            |     |                                             |     |
+|     | Medicina   |     | Estudios clínicos y control de enfermedades |     |
+|     |            |     |                                             |     |
+|     | Economía   |     | Análisis financiero y mercados              |     |
+|     |            |     |                                             |     |
+|     | Educación  |     | Resultados académicos                       |     |
+|     |            |     |                                             |     |
+|     | Empresas   |     | Estudios de ventas y marketing              |     |
+|     |            |     |                                             |     |
+|     | Tecnología |     | Inteligencia artificial y Big Data          |     |
+|     |            |     |                                             |     |
+|     | Gobierno   |     | Censos y políticas públicas                 |     |
+|     |            |     |                                             |     |
+
+# .Variables
+
+VARIABLES, CLASES Y ESCALAS DE MEDICIÓN
+
+Enfoque en la Administración Pública
+
+1.  CONCEPTO DE VARIABLE
+
+Una **variable** es una característica, propiedad o aspecto que puede cambiar o tomar diferentes valores dentro de una investigación o estudio estadístico.
+
+En la administración pública, las variables permiten analizar información relacionada con:
+
+- ciudadanos,
+- servicios públicos,
+- presupuesto,
+- educación,
+- salud,
+- empleo,
+- seguridad,
+- entre otros.
+
+Ejemplos en administración pública
+
+| Situación                          | Variable                        |
+|------------------------------------|---------------------------------|
+| Estudio sobre empleo municipal     | Número de empleados             |
+| Encuesta de satisfacción ciudadana | Nivel de satisfacción           |
+| Análisis financiero                | Presupuesto anual               |
+| Evaluación educativa               | Número de estudiantes           |
+| Estudio de salud pública           | Cantidad de pacientes atendidos |
+
+2.  CLASES DE VARIABLES
+
+Las variables se clasifican en **cualitativas** y **cuantitativas**.
+
+A. VARIABLES CUALITATIVAS
+
+Son aquellas que describen cualidades o características y no se expresan con números.
+
+Tipos de variables cualitativas
+
+1.  Nominales
+
+Clasifican datos en categorías sin orden específico.
+
+Ejemplos en administración pública
+
+| Variable                     | Categorías                     |
+|------------------------------|--------------------------------|
+| Tipo de servicio público     | Salud, educación, agua         |
+| Estado civil de funcionarios | Soltero, casado, viudo         |
+| Dependencia administrativa   | Hacienda, Planeación, Gobierno |
+
+2.  Ordinales
+
+Presentan categorías con un orden o jerarquía.
+
+Ejemplos
+
+| Variable                            | Categorías           |
+|-------------------------------------|----------------------|
+| Nivel de satisfacción ciudadana     | Malo, regular, bueno |
+| Clasificación del desempeño laboral | Bajo, medio, alto    |
+| Nivel de riesgo municipal           | Bajo, moderado, alto |
+
+B. VARIABLES CUANTITATIVAS
+
+Se expresan mediante números y permiten realizar operaciones matemáticas.
+
+Tipos de variables cuantitativas
+
+1.  Discretas
+
+Toman valores enteros.
+
+Ejemplos
+
+| Variable                     | Ejemplo          |
+|------------------------------|------------------|
+| Número de empleados públicos | 150 funcionarios |
+| Cantidad de computadores     | 80 equipos       |
+| Número de usuarios atendidos | 500 personas     |
+
+2.  Continuas
+
+Pueden tomar cualquier valor decimal.
+
+Ejemplos
+
+| Variable                         | Ejemplo             |
+|----------------------------------|---------------------|
+| Tiempo de atención al ciudadano  | 12,5 minutos        |
+| Presupuesto ejecutado            | \$1.250,75 millones |
+| Temperatura en oficinas públicas | 23,4 °C             |
+
+3.  ESCALAS DE MEDICIÓN
+
+Las escalas de medición permiten clasificar y analizar las variables según sus características.
+
+A. ESCALA NOMINAL
+
+Clasifica datos en categorías sin orden.
+
+Características
+
+- No tiene jerarquía.
+- Solo identifica grupos.
+- 
+
+Ejemplos en administración pública
+
+| Variable               | Categorías                    |
+|------------------------|-------------------------------|
+| Tipo de impuesto       | Predial, industria y comercio |
+| Género de funcionarios | Masculino, femenino           |
+| Secretaría municipal   | Salud, educación, hacienda    |
+
+B. ESCALA ORDINAL
+
+Clasifica datos con un orden establecido.
+
+Características
+
+- Existe jerarquía.
+- No se puede medir distancia exacta entre categorías.
+
+Ejemplos
+
+| Variable               | Orden                             |
+|------------------------|-----------------------------------|
+| Calidad del servicio   | Mala, regular, buena              |
+| Nivel educativo        | Primaria, secundaria, universidad |
+| Prioridad de proyectos | Baja, media, alta                 |
+
+C. ESCALA DE INTERVALO
+
+Tiene orden y distancia entre valores, pero no posee cero absoluto.
+
+Características
+
+- Permite sumar y restar.
+- El cero no significa ausencia total.
+
+Ejemplos
+
+| Variable                     | Ejemplo    |
+|------------------------------|------------|
+| Temperatura en oficinas      | 20°C, 25°C |
+| Año de creación de entidades | 1990, 2005 |
+
+ESCALA DE RAZÓN
+
+Posee orden, distancia y cero absoluto.
+
+Características
+
+- Permite todas las operaciones matemáticas.
+- El cero indica ausencia total.
+
+Ejemplos en administración pública
+
+| Variable                       | Ejemplo                 |
+|--------------------------------|-------------------------|
+| Presupuesto municipal          | \$0 a millones de pesos |
+| Número de ciudadanos atendidos | 0, 100, 500             |
+| Salario de funcionarios        | \$0 en adelante         |
+
+4.  RESUMEN GENERAL
+
+| Concepto | Definición | Ejemplo en administración pública |
+|----|----|----|
+| Variable | Característica que puede cambiar | Presupuesto |
+| Variable cualitativa | Describe cualidades | Tipo de servicio |
+| Variable cuantitativa | Expresa cantidades | Número de empleados |
+| Escala nominal | Categorías sin orden | Secretarías |
+| Escala ordinal | Categorías con orden | Nivel de satisfacción |
+| Escala intervalo | Valores con distancia | Temperatura |
+| Escala razón | Valores con cero absoluto | Salario |
+
+5.  IMPORTANCIA EN LA ADMINISTRACIÓN PÚBLICA
+
+Las variables y escalas de medición son fundamentales porque permiten:
+
+- realizar censos y encuestas,
+- evaluar políticas públicas,
+- medir calidad de servicios,
+- controlar presupuestos,
+- analizar indicadores sociales y económicos,
+- apoyar la toma de decisiones gubernamentales.
+
+Gracias a la estadística, las entidades públicas pueden planear mejor sus recursos y mejorar la atención a la ciudadanía.
+
+# .Taller 1_Variables
+
+TALLER 1B CLASIFICACIÓN DE VARIABLES
+
+| Variable | Nominal | Ordinal | Discreta | Continua |
+|---------------|:-------------:|:-------------:|:-------------:|:-------------:|
+| Calidad del servicio público (deficiente, regular, bueno, excelente) |  | X |  |  |
+| Cantidad de energía consumida (en MW) |  |  |  | X |
+| Cantidad de recursos naturales consumidos (en toneladas) |  |  |  | X |
+| Categoría de proyecto (infraestructura, social, ambiental) | X |  |  |  |
+| Clasificación de entidad pública (central, descentralizada) | X |  |  |  |
+| Complejidad de los trámites (simple, moderada, compleja) |  | X |  |  |
+| Crecimiento económico anual (en %) |  |  |  | X |
+| Departamento de trabajo (finanzas, recursos humanos, etc.) | X |  |  |  |
+| Gastos operativos mensuales (en miles) |  |  |  | X |
+| Grado de cumplimiento de las regulaciones (nulo, parcial, completo) |  | X |  |  |
+| Grado de innovación en políticas (tradicional, moderada, innovadora) |  | X |  |  |
+| Grado de satisfacción de los ciudadanos (muy insatisfecho, insatisfecho, satisfecho, muy satisfecho) |  | X |  |  |
+| Índice de pobreza (en %) |  |  |  | X |
+| Índice de satisfacción ciudadana (en %) |  |  |  | X |
+| Modalidad de adjudicación (directa, licitación, concurso) | X |  |  |  |
+| Nivel de acceso a servicios públicos (limitado, moderado, amplio) |  | X |  |  |
+| Nivel de deuda pública (en millones) |  |  |  | X |
+| Nivel de experiencia del personal (básico, intermedio, avanzado) |  | X |  |  |
+| Nivel de riesgo de proyectos (bajo, medio, alto) |  | X |  |  |
+| Nivel de urgencia de las solicitudes (bajo, medio, alto) |  | X |  |  |
+| Actas levantadas |  |  | X |  |
+| Número de auditorías internas |  |  | X |  |
+| Número de comisiones creadas |  |  | X |  |
+| Número de contratos adjudicados |  |  | X |  |
+| Número de días de trabajo perdidos por huelga |  |  | X |  |
+| Número de empleados en una oficina |  |  | X |  |
+| Número de expedientes archivados |  |  | X |  |
+| Número de inspecciones realizadas |  |  | X |  |
+| Número de licencias emitidas |  |  | X |  |
+| Número de propuestas recibidas |  |  | X |  |
+| Número de proyectos completados |  |  | X |  |
+| Número de quejas recibidas |  |  | X |  |
+| Número de reuniones realizadas |  |  | X |  |
+| Número de sanciones impuestas |  |  | X |  |
+| Número de solicitudes de información |  |  | X |  |
+| Porcentaje de cumplimiento de metas |  |  |  | X |
+| Porcentaje de inversión en infraestructura |  |  |  | X |
+| Presupuesto anual asignado (en millones) |  |  |  | X |
+| Prioridad de los proyectos (baja, media, alta) |  | X |  |  |
+| Régimen de seguridad social (contributivo, subsidiado) | X |  |  |  |
+| Salario promedio de los empleados (en miles) |  |  |  | X |
+| Sector gubernamental (educación, salud, transporte, etc.) | X |  |  |  |
+| Tasa de criminalidad por 1000 habitantes |  |  |  | X |
+| Tasa de desempleo en la región (en %) |  |  |  | X |
+| Tasa de rotación de personal (en %) |  |  |  | X |
+| Tiempo promedio de respuesta a solicitudes (en días) |  |  |  | X |
+| Tipo de ciudadano atendido (residente, no residente) | X |  |  |  |
+| Tipo de contrato (temporal, indefinido, por obra) | X |  |  |  |
+| Tipo de documentación (oficial, no oficial) | X |  |  |  |
+| Tipo de servicio público (agua, electricidad, etc.) | X |  |  |  |
+
+## Resumen General
+
+| Tipo de Variable | Característica                 | Ejemplo             |
+|------------------|--------------------------------|---------------------|
+| Nominal          | Categorías sin orden           | Tipo de contrato    |
+| Ordinal          | Categorías con jerarquía       | Nivel de riesgo     |
+| Discreta         | Valores enteros contables      | Número de empleados |
+| Continua         | Valores medibles con decimales | Presupuesto anual   |
+
+[**Conceptos clave:**]{.underline}
+
+[*Variables Nominales:*]{.underline}  Categorías sin orden: tipo, clase o grupo
+
+Ejemplos:
+
+\+ categoría de proyecto-
+
+\+ Clasificación de entidad pública.
+
+\+ Departamento de trabajo.
+
+\+ Tipo de ciudadano, tipo de contrato, tipo de documentación, tipo de servicio.
+
+[*Variables Ordinales:*]{.underline}  Categorías con orden o jerarquía
+
+Ejemplos:
+
+\+ Calidad del servicio, complejidad de trámites.
+
+\+ Grado de cumplimiento, grado de innovación, grado de satisfacción.
+
+\+ Nivel de acceso, nivel de experiencia, nivel de riesgo, nivel de urgencia.
+
+\+ Prioridad de proyectos.
+
+[*Variables Discretas:*]{.underline}  Se cuentan, valores enteros exactos
+
+ Ejemplos:
+
+\+ Actas levantadas, número de auditorías, comisiones, contratos.
+
+\+ Número de días perdidos, empleados, expedientes.
+
+\+ Inspecciones, licencias, propuestas, proyectos completados.
+
+\+ Quejas, reuniones, sanciones, solicitudes de información.
+
+[*Variables Continuas:*]{.underline}  Se miden, aceptan decimales y fracciones
+
+\- Ejemplos:
+
++  Cantidad de energía, recursos naturales consumidos
+
+\+ Crecimiento económico, gastos operativos
+
+\+ Índices de pobreza y satisfacción
+
+\+ Nivel de deuda, porcentajes de cumplimiento e inversión
+
+\+ Presupuesto, salario promedio
+
+\+ Tasas (criminalidad, desempleo, rotación)
+
+\+ Tiempo promedio de respuesta.
+
+# **.Taller de Conceptos Fundamentales de la Estadística**
+
+**3.** Ilustrar con ejemplos lo que se entiende por población, población finita, población infinita, muestra, característica, variable.
+
+RTA: Población: Es el conjunto total de elementos, individuos o eventos sobre los cuales se desea obtener información.
+
+Ej:  Todos los estudiantes de una universidad.
+
+Población finita: Una población que tiene un número limitado y contable de elementos.
+
+Ej:  Todos los empleados de una empresa X.
+
+Población infinita:  Una población tan grande que no puede contarse o que conceptualmente, es ilimitada.
+
+Ej:  Número de lanzamientos posibles de una moneda, dado.
+
+Muestra: Es un subconjunto representativo de la población, seleccionado para su estudio con el fin de inferir características sobre la población completa.
+
+Ej: 10 estudiantes elegidos de un salón.
+
+Característica: Edad de los estudiantes.
+
+Variable: La edad (puede cambiar en cada persona).
+
+**4.   Mediante ejemplos, explicar la diferencia entre la estadística descriptiva y la estadística inductiva.**
+
+**RTA:** Estadística descriptiva vs. inductiva
+
+Descriptiva: Se encarga de organizar y mostrar datos (ej: promedio de notas de un curso).
+
+Inductiva (inferencial): Sirve para  sacar conclusiones generales  a partir de una muestra (ej: con una muestra, decir cómo le va a toda la universidad).
+
+**5.      ¿Por qué es útil la estadística en el campo para el cual se está preparando?**
+
+**RTA:** Sirve para tomar decisiones, analizar datos, entender problemas sociales, económicos o de salud, y planificar soluciones.
+
+**6.        Dar    como    mínimo    tres    ejemplos   de    fenómenos    económicos, considerados dentro del campo de la investigación estadística.**
+
+**RTA:**
+
+Inflación
+
+Desempleo
+
+Precio de productos
+
+**7.   Dar tres ejemplos de fenómenos no considerados dentro del campo de la estadística.**
+
+**RTA:** El resultado de un solo examen
+
+La estatura de una sola persona
+
+Un evento único (ej: un accidente específico)
+
+**8.    "La estadística estudia el comportamiento de fenómenos colectivos y nunca de una observación individual". Comentar este principio.**
+
+**RTA:** La estadística estudia grupos (colectivos), no casos individuales, porque busca patrones generales.
+
+**9.    Señalar el literal que más concuerde con cada una de las siguientes aseveraciones:**
+
+9.1  Una buena muestra industrial debe ser:
+
+a)  Pequeña.
+
+b)  Grande.
+
+c)  **Representativa de la población objetivo**.
+
+d)  Incluir sólo los establecimientos grandes.
+
+9.2  La clasificación de los establecimientos dedicados al comercio al detal se hace teniendo en cuenta:
+
+a)  Su función.
+
+b)  [**El valor de las ventas.**]{.underline}
+
+c)  El valor de la producción.
+
+d)  El valor del trabajo realizado.
+
+9.3  Una población infinita es aquélla en donde:
+
+a)  El número de elementos está completamente delimitado.
+
+b)  El número de elementos pasa de 1.000.
+
+c)  El número de elementos está escondido.
+
+d)  [**El número de elementos no está delimitado.**]{.underline}
+
+**10.  Contestar verdadero o falso, según el caso:**
+
+a)  La palabra población, significa en la metodología estadística lo mismo que en cualquier otra disciplina. **(FALSO)**
+
+b)   La teoría estadística es de naturaleza general y puede aplicarse a cualquier campo del conocimiento. **(VERDADERO)**
+
+c)  A las medidas que se obtienen de una muestra, se les da el nombre de parámetros, mientras que a las obtenidas de una población se les denomina estadígrafos. (**FALSO)**
+
+d)  Se conoce como fuente primaria, aquella información que se obtuvo inicialmente, es decir directamente de la persona, empresa o entidad investigada. **(VERDADERO)**
+
+e)  Una muestra aleatoria, es aquélla en la cual ciertos elementos tienen mayor posibilidad de otros de ser seleccionados. **(FALSO)**
+
+.
+
+**11.  Señalar el literal más adecuado para las siguientes observaciones:**
+
+11.1  La investigación preliminar permite:
+
+a)  **Establecer la hipótesis.**
+
+b)  Determinar la muestra.
+
+c)  Coordinar el personal de campo.
+
+d)  Ninguna de las anteriores.
+
+11.2  Antes que nada, la investigación estadística requiere:
+
+a)  Que exista un objetivo.
+
+b)  Que se hayan trazado planes.
+
+c)  **Que se tenga un problema.**
+
+d)  Ninguna de los anteriores.
+
+11.3  El costo de una encuesta, por correo, es generalmente:
+
+a)  Igual al de una encuesta por medio de entrevistas personales.
+
+b)  Mayor al de una encuesta por medio de entrevistas personales.
+
+c)  **Menor al de** **una encuesta por medio de entrevistas personales.**
+
+d)   Imposible de medir en relación con el costo de una encuesta por medio de entrevistas personales.
+
+11.4  En el diseño del cuestionario, las preguntas más difíciles deben colocarse:
+
+a)  Al principio, para salir inmediatamente de la parte más difícil.
+
+b)  En el centro para que sean precedidas y seguidas por preguntas fáciles.
+
+c\) **Al final, luego que se haya establecido un clima de confianza, al comenzar por las más fáciles hasta llegar a las difíciles.**
+
+d)  Ninguna de las anteriores.
+
+**12.  Contestar verdadero o falso, según el caso:**
+
+a)  Código es la representación cualitativa de un hecho cuantitativo. **(FALSO)**
+
+b)  Después de elaborar el formulario se define el objetivo de la investigación. **(FALSO)**
+
+c)  Al recolectar información por medio de entrevistadores se tiene la ventaja de que estos pueden observar el sitio de la operación que se está llevando a cabo**. (VERDADERO)**
+
+d)    Se conoce como fuente primaria, aquella que obtuvo inicialmente la información directamente de la persona o entidad. **(VERDADERO)**
+
+e)   Al diseñar un cuestionario no es de gran importancia la forma de hacer la pregunta, siempre que ésta sea clara.**( FALSO)**
+
+f)   No hay posibilidad alguna de que en una encuesta, por correo, se interpreten mal las preguntas de un cuestionario, siempre y cuando la persona que la reciba sepa leer. **(FALSO)**
+
+g)    El examen de la documentación y metodología se efectúa después de tabulada la información. **(FALSO)**
+
+**13.  Se ha dicho que en una investigación se consideran tres etapas; las que a su vez se subdividen en otras fases. ¿Cuáles son? ¿Podría usted reagrupar los titulares de este capítulo en un índice de temas de acuerdo con estas etapas?**
+
+**RTA: PLANEACIÒN.**
+
+**RECOLECCIÒN DE DATOS.**
+
+**ANALISIS E INTERPRETACIÒN.**
+
+**14.   Mencionar algunos aspectos técnicos y materiales que deben tenerse en cuenta en el diseño de un formulario.**
+
+**RTA:** Claridad en preguntas
+
+Orden lógico
+
+Lenguaje sencillo
+
+Diseño organizado
+
+**15.  Un ejemplo de características cualitativa pueden ser datos sobre:**
+
+a)  Salarios
+
+b)  Pulsaciones por minuto
+
+c)  Gasto mensual en alimentación.
+
+d)  **Ocupación**
+
+e)  Temperatura.
+
+**16.  Una muestra es aleatoria cuando las unidades se seleccionan:**
+
+a)  En forma caprichosa.
+
+b)  Por conveniencia.
+
+c)  A través de un censo.
+
+d)  En forma repetitiva.
+
+e)  **De tal manera que todas tengan la misma posibilidad.**
+
+**17.  Por población o universo se entiende:**
+
+a)  Un recuento de unidades.
+
+b)  Un conjunto de seres humanos.
+
+c)  Un conjunto de datos.
+
+d)  **Un conjunto de medidas o el recuento de todas las unidades que tienen una característica común**.
+
+e)  Ninguna de las anteriores.
+
+**18.    Cualquier medida aplicada a la característica de las unidades en la población se denomina:**
+
+a)  **Parámetro.**
+
+b)  Estimador.
+
+c)  Estadístico.
+
+d)  Variable.
+
+e)  Población.
+
+**19.  Dentro de los hechos o fenómenos que no caen dentro del campo de la estadística están:**
+
+a)  Los de frecuente repetición.
+
+b)  Los de distinta frecuencia.
+
+c)  Los colectivos.
+
+d)  **Los individuales.**
+
+e)  Los cualitativos que pueden cuantificarse.
+
+**20.  La estadística descriptiva tiene como objetivo:**
+
+a)  Probar la significación de los resultados.
+
+b)  Ser herramienta indispensable en el muestreo.
+
+c)  Descubrir las causas que originan el hecho.
+
+d)  Lograr conclusiones más allá de las muestras.
+
+e)  **Efectuar comparaciones sin sacar conclusiones de tipo más general.**
+
+**21.  Se debe responder verdadero o falso, según el enunciado:**
+
+a)  Parámetro, es el resultado al aplicar una medida a las características de las unidades de una población.**(VERDADERO)**
+
+b)   El recuento de los empleados de una empresa, de acuerdo al cargo, es un ejemplo de características cuantitativas.**(FALSO)**
+
+c)  La estadística descriptiva, es el “estudio” de una muestra para hacer estimaciones acerca de los valores estadísticos de la población, de la cual se tomó la muestra.  **(FALSO)**
+
+d)  Una muestra aleatoria significa que, cada elemento tiene una probabilidad diferente al ser seleccionado.**(FALSO)**
+
+e)  La inferencia, es un ordenamiento sistemático de la información en cuadros y gráficas que observamos en las diferentes publicaciones e informes**.(FALSO)**
+
+**22.  Explique brevemente los siguientes puntos:**
+
+a)     Factores o impedimentos que obligan a realizar una investigación parcial, en vez de una investigación total.
+
+RTA: FALTA DE TIEMPO.
+
+            COSTOS ALTOS.
+
+            POBLACIÒN MUY  GRANDE.
+
+**23.   En los tres (3) ejemplos siguientes, determinar en cada uno de ellos**
+
+**¿cuál es la población? ¿cuál es la muestra? ¿cuál es la unidad? ¿cuál es la característica? ¿cuál es cualitativa o cuantitativa? ¿cuál de las variables es discreta o continua?**
+
+a)  [**Se realiza un estudio en 350 hogares de la clase media de la ciudad Bellavista para conocer el tipo de aceite o grasa usada en la cocina. Los resultados fueron: 130 hogares utilizan el ajonjolí; maíz en 90 hogares; girasol en 75 hogares; etc.**]{.underline}
+
+**RTA: POBLACIÒN: HOGARES DE CLASE MEDIA DE LA CIUDAD DE      BELLAVISTA.**
+
+**MUESTRA 350 HOGARES SELECCIONADOS.**
+
+**UNIDAD: CADA HOGAR.**
+
+**CARACTERISTICA: TIPO DE ACEITE O GRASA USADA-**
+
+**VARIABLE: CUALITATIVA, PORQUE DESCRIBE CATEGORIAS NO NÙMEROS.**
+
+b\) El laboratorio de control de calidad de una empresa realiza un test de rapidez de acción de un pesticida de jardín, en 50 plantas infestadas. Los resultados fueron observados cada hora, habiéndose obtenido algunos datos del número de plantas totalmente libres de plaga, después de los períodos de tiempo que se indican: 6 horas, 6 plantas; 7 horas, 9 plantas; 8 horas, 5 plantas; etc.
+
+RTA: POBLACIÒN: TODAS LAS PLANTAS QUE PODRIAN SER TRATADAS CON ESE PESTICIDA.
+
+MUESTRA: 50MPLANTAS INFECTADAS.
+
+UNIDAD: CADA PLANTA.
+
+CARACTERISTICA: TIEMPO EN QUE LA PLANTA QUEDA LIBRE DE PLAGA O NÙMERO DE PLANTAS LIMPIAS POR TIEMPO.
+
+TIPO DE VARIABLE: CUANTITATIVA.
+
+CLASIFICACIÒN: EL TIEMPO HORAS. CONTINUA.
+
+                              EL NÙMERO DE PLANTAS LIMPIAS EN UNA VARIABLE DISCRETA PORQUE SE ENCUENTRA CON NUMEROS ENTEROS.
+
+c)  En un plantel de 800 niños de ambos sexos, de 5 a 12 años, se realizó un test de aceptación a 20 niños, utilizando una escala de 10 puntos, para medir el grado de aceptación de un nuevo producto que fabrica la compañía Chocolatera la Avispa S.A.
+
+RTA: POBLACIÒN: 800 NIÑOS DEL PLANTEL
+
+         MUESTRA: 20 NIÑOS SELECCIONADOS
+
+         UNIDAD: CADA NIÑO.
+
+         CARACTERSITICA: NIVEL DE ACETACIÒN DEL PRODUCTO.
+
+        TIPO DEVARIABLE: CUANTITATIVA.
+
+        CLASIFICACIÒN: DISCRRETA ( PORQUE SE MIDE EN UNA ESCALA DE       PUNTOS ENTEROS, COMO 1 A 10.
+
+**24.  Diga brevemente qué diferencia hay entre:**
+
+a)  Parámetro y estimador
+
+       RTA: Parámetro: Es el dato real de todo el grupo completo que queremos estudiar. Como casi nunca podemos revisar a todos, este valor suele ser desconocido y es fijo, no cambia.
+
+Ejemplo: El promedio de estatura de todos los estudiantes de tu universidad.
+
+Estimador: Es el dato que calculamos cuando solo tomamos una parte pequeña del grupo. Lo usamos para imaginar o calcular cuál será el valor real. Este valor cambia si tomamos grupos distintos.
+
+Ejemplo: El promedio de estatura que sacamos midiendo solo 50 estudiantes.
+
+En resumen: Uno es el dato verdadero de todo el conjunto, y el otro es el cálculo que hacemos con una parte para acercarnos a ese dato verdadero.
+
+b)  Atributo y variable
+
+RTA:  Atributo: Son cualidades o características que sirven para describir algo o alguien, pero no se pueden medir ni expresar con números, solo podemos nombrarlas o clasificarlas.
+
+Ejemplo: El color del cabello, el tipo de comida que te gusta, si estás de acuerdo o no con algo.
+
+Variable: Es también una característica, pero tiene algo especial: puede cambiar de un caso a otro y sí podemos expresarla con valores o números, o bien con categorías que siguen un orden.
+
+Ejemplo: La edad, el dinero que gastas al mes, el nivel de satisfacción (de muy bajo a muy alto).
+
+En resumen: El atributo solo describe; la variable además puede cambiar y medirse.
+
+c)  Población y muestra
+
+RTA: Población: Es todo el conjunto de personas, objetos o situaciones que nos interesan para nuestro estudio. Es el grupo total.
+
+Ejemplo: Todos los niños que viven en tu ciudad.
+
+Muestra: Es solo una parte pequeña de ese grupo total, que elegimos para estudiarla porque analizar a todos sería muy difícil, costoso o lento. Si se elige bien, lo que aprendemos de esta parte sirve para saber cómo es todo el grupo.
+
+Ejemplo: Los 20 niños que seleccionaron para probar el nuevo chocolate.
+
+En resumen: Una es el todo, la otra es una parte representativa de ese todo.
+
+d)  Muestreo aleatorio y no aleatorio
+
+RTA: Muestreo aleatorio: Es cuando elegimos a las personas o elementos al azar, como cuando sacamos papeles de una bolsa o usamos un sorteo. Así todos tienen la misma oportunidad de ser elegidos, y el resultado suele ser más confiable.
+
+Ejemplo: Escribir el nombre de todos los niños en papeles y escoger 20 sin mirar.
+
+Muestreo no aleatorio: Es cuando elegimos según lo que nos resulte más cómodo, fácil o según nuestro criterio, no por suerte. Aquí no todos tienen la misma oportunidad de ser escogidos, y aunque es más rápido, el resultado puede ser menos exacto.
+
+Ejemplo: Escoger solo los niños que están en el parque cerca de tu casa.
+
+En resumen: Uno es elección por suerte e igualdad; el otro es elección por comodidad o decisión propia.
+
+ ¿Qué entiende usted por:
+
+a)  Estadística
+
+RTA: Estadística: Es la herramienta que nos ayuda a recolectar información, ordenarla, mirarla con detalle y entenderla, para así tomar mejores decisiones o responder preguntas que tengamos. Está presente en casi todo: en los negocios, en la salud, en la educación y en la vida diaria.
+
+b)  Fuentes o estadísticas primarias
+
+**RTA**: Son toda esa información que recogemos nosotros mismos de primera mano, es decir, salimos a buscarla, registrarla y ordenarla justo para el estudio o trabajo que estamos haciendo. Al ser información creada directamente por nosotros, es muy confiable y se adapta exactamente a lo que queremos saber.
+
+Ejemplo: Hacer encuestas, tomar mediciones, realizar entrevistas o registrar datos día a día.
+
+c\) Estadísticas internas y externas
+
+**RTA:** Estadísticas internas: Son los datos que ya tiene guardados el lugar, empresa o institución donde se realiza el trabajo. Se han generado por las actividades que se han hecho a lo largo del tiempo y se pueden usar sin necesidad de salir a buscarlas.
+
+Ejemplo: Los registros de ventas, listas de empleados, informes anteriores que tiene una empresa.
+
+Estadísticas externas: Son la información que está por fuera de la organización, creada por otras personas o entidades, y que usamos porque nos sirve para completar nuestro estudio.
+
+Ejemplo: Datos del gobierno, informes de organismos especializados, publicaciones en libros o sitios web confiables.
+
+En resumen: Las internas nacen de las actividades propias; las externas vienen de fuentes ajenas.
+
+            d) objetivo de la investigación.
+
+**RTA**: Es simplemente el propósito o meta que queremos alcanzar con todo el trabajo. Responde a la pregunta ¿para qué lo hacemos? Nos guía en todo el proceso, nos dice qué información debemos buscar y nos ayuda a saber cuándo hemos terminado nuestro trabajo de manera exitosa.
+
+Ejemplo: "Saber qué tan satisfechos están los clientes" o "Conocer cuáles son los problemas más frecuentes en el servicio".
+
+e)  Muestreo aleatorio y no aleatorio.
+
+**RTA**:  Muestreo aleatorio: Es cuando elegimos a las personas o elementos al azar, como en un sorteo. De esta forma todos tienen exactamente la misma oportunidad de ser escogidos, lo que hace que los resultados sean más confiables y se parezcan mucho a la realidad de todo el grupo.
+
+Muestreo no aleatorio: Es cuando la elección se hace según lo que nos resulte más cómodo, fácil o según lo que nosotros creamos conveniente. No todos tienen las mismas posibilidades de salir elegidos, es más rápido de hacer pero hay que tener cuidado porque puede que el resultado no represente del todo la realidad.
+
+En resumen: Uno es elección por suerte e igualdad; el otro es elección por decisión o facilidad.
+
+f\) Estadísticas
+
+**RTA:** En este caso, cuando hablamos de ellas como resultados o datos: son los valores, números, cuadros, gráficos o resúmenes que obtenemos después de procesar toda la información que recogimos. Son la forma en la que vemos y entendemos de manera sencilla todo lo que hemos investigado.
+
+Ejemplo: El promedio de edad, el porcentaje de aprobación, la tabla con los resultados obtenidos.
+
+g\) Fuentes o estadísticas secundarias
+
+**RTA:** Son todos esos datos que ya han sido recogidos, organizados y publicados por otras personas o instituciones antes de que nosotros empezáramos nuestro trabajo. Nos sirven para tener antecedentes, comparar información o ahorrar tiempo, aunque debemos asegurarnos de que sean fuentes confiables.
+
+Ejemplo: Censos del país, libros, artículos científicos, bases de datos públicas, informes anuales de entidades.
+
+h\) Unidad o elemento
+
+RTA: Es simplemente cada parte individual de todo lo que vas a estudiar. Es lo más pequeño que vas a observar, medir o consultar para sacar tu información. Todo tu estudio se construye mirando uno por uno estos elementos.
+
+ En palabras sencillas: Es cada protagonista de tu trabajo.
+
+ Ejemplo:
+
+Si tu estudio es sobre los trabajadores de una empresa → la unidad es cada trabajador.
+
+Si estudias los automóviles que pasan por una calle → la unidad es cada vehículo.
+
+i)  Proceso de recolección
+
+RTA: Es todo el trabajo que haces para conseguir y guardar la información que necesitas. Son todos los pasos que sigues desde que decides qué datos te hacen falta, hasta que los tienes escritos o guardados de forma ordenada. Lo importante es hacerlo con cuidado para que lo que obtengas sea verdadero y útil.
+
+En palabras sencillas: Es el camino que recorres para tener tus datos en la mano.
+
+Ejemplo: Preparar tus preguntas, ir a hablar con las personas, anotar sus respuestas y organizarlas para poder analizarlas después.
+
+j)  Encuestas y monografías
+
+**RTA**:  [Encuestas:]{.underline} Es una forma muy práctica de obtener información nueva. Básicamente es hacer preguntas, ya sea por escrito o de palabra, a las personas, para saber qué piensan, qué hacen, qué les gusta o cuál es su situación. Es rápida y te permite reunir muchos datos en poco tiempo.
+
+     En palabras sencillas: Es como tener una conversación guiada, donde haces las mismas  
+
+     Ejemplo: Entregar unas hojas con preguntas para saber qué tanto les gustó el nuevo sabor             de chocolate.
+
+[Monografías:]{.underline} Es un documento donde reúnes todo lo que se sabe sobre un tema en específico. Para hacerlo revisas libros, informes, artículos y otros trabajos ya realizados, luego ordenas toda esa información, la explicas con tus propias palabras y la presentas de forma clara. Sirve para conocer el tema a fondo.
+
+ En palabras sencillas: Es un trabajo completo y ordenado que resume todo el conocimiento que existe sobre algo que te interesa.
+
+ Ejemplo: Un documento que explica todo sobre la historia, beneficios y producción del cacao en nuestro país.
+
+ Diferencia corta: Con la encuesta creas información nueva; con la monografía reúnes y organizas información que ya existe.

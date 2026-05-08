@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Yenith Mirena Repizo Yenny Padilla Hanna Saray Bohorquez Maria Fernanda Aponte">
+
+<title>CONCEPTOS FUNDAMENTALES Y VARIABLES</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-ff73747157bea4a22cb1ab1a769f836e.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-9277b8df9918b9995af71682ca701e55.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+<style>
+
+      .quarto-title-block .quarto-title-banner {
+        background: #243f6e;
+      }
+</style>
+
+
+</head>
+
+<body class="quarto-light">
+
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-page-left">
+      <h1 class="title">CONCEPTOS FUNDAMENTALES Y VARIABLES</h1>
+            <p class="subtitle lead">TALLER_1</p>
+                      </div>
+  </div>
+    
+  <div class="quarto-title-meta-author column-page-left">
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-heading">Afiliación</div>
+    
+      <div class="quarto-title-meta-contents">
+      <p class="author">Yenith Mirena Repizo<br>Yenny Padilla<br>Hanna Saray Bohorquez<br>Maria Fernanda Aponte </p>
+    </div>
+    <div class="quarto-title-meta-contents">
+          <p class="affiliation">
+              <a href="https://www.esad.edu.co/">
+              Escuela Superior de Administracion Publica
+              </a>
+            </p>
+        </div>
+    </div>
+
+  <div class="quarto-title-meta column-page-left">
+
+        
+      <div>
+      <div class="quarto-title-meta-heading">Fecha de publicación</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">7 de mayo de 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#cargar-paquetes" id="toc-cargar-paquetes" class="nav-link active" data-scroll-target="#cargar-paquetes"><span class="header-section-number">1</span> .Cargar paquetes</a></li>
+  <li><a href="#historia-de-la-estadistica" id="toc-historia-de-la-estadistica" class="nav-link" data-scroll-target="#historia-de-la-estadistica"><span class="header-section-number">2</span> .Historia de la Estadistica</a></li>
+  <li><a href="#variables" id="toc-variables" class="nav-link" data-scroll-target="#variables"><span class="header-section-number">3</span> .Variables</a></li>
+  <li><a href="#taller-1_variables" id="toc-taller-1_variables" class="nav-link" data-scroll-target="#taller-1_variables"><span class="header-section-number">4</span> .Taller 1_Variables</a>
+  <ul class="collapse">
+  <li><a href="#resumen-general" id="toc-resumen-general" class="nav-link" data-scroll-target="#resumen-general"><span class="header-section-number">4.1</span> Resumen General</a></li>
+  </ul></li>
+  <li><a href="#taller-de-conceptos-fundamentales-de-la-estadística" id="toc-taller-de-conceptos-fundamentales-de-la-estadística" class="nav-link" data-scroll-target="#taller-de-conceptos-fundamentales-de-la-estadística"><span class="header-section-number">5</span> <strong>.Taller de Conceptos Fundamentales de la Estadística</strong></a></li>
+  </ul>
+</nav>
+</div>
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
+
+
+
+
+
+<div style="position: absolute; top: 10px; right: 10px;">
+  <img src="Logo Esap.png" alt="Logo Esap" style="width: 150px; height: auto;">
+</div>
+<style type="text/css">
+  body {
+    font-size: 130%;
+    text-align: justify;
+  }
+</style>
+<section id="cargar-paquetes" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> .Cargar paquetes</h1>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ipak <span class="ot">&lt;-</span> <span class="cf">function</span>(pkg){</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Definir repositorio CRAN (evita el error del mirror)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">options</span>(<span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">"https://cloud.r-project.org"</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Identificar paquetes instalados</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  installed <span class="ot">&lt;-</span> <span class="fu">rownames</span>(<span class="fu">installed.packages</span>())</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Identificar paquetes faltantes</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  new.pkg <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(pkg, installed)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Instalar paquetes faltantes</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">length</span>(new.pkg) <span class="sc">&gt;</span> <span class="dv">0</span>){</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">install.packages</span>(new.pkg, <span class="at">dependencies =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Cargar paquetes sin mostrar mensajes</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">invisible</span>(<span class="fu">lapply</span>(pkg, <span class="cf">function</span>(p){</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suppressPackageStartupMessages</span>(</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>      <span class="fu">library</span>(p, <span class="at">character.only =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear la lista de los paquetes a utilizar</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>packages <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"tidyverse"</span>, <span class="st">"kableExtra"</span>, <span class="st">"psych"</span>, <span class="st">"readxl"</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Instalar y cargar los paquetes del listado anterior</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu">ipak</span>(packages)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="historia-de-la-estadistica" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> .Historia de la Estadistica</h1>
+<p>La historia de la estadística es un recorrido largo que va desde el simple conteo en civilizaciones antiguas hasta el análisis de grandes datos en la actualidad. Aquí tienes una explicación clara por etapas:</p>
+<p><img src="images/clipboard-2811967431.png" class="img-fluid"></p>
+<p>&nbsp;1. <strong>Orígenes antiguos (antes del siglo XVII)</strong></p>
+<p>Las primeras formas de estadística no eran matemáticas complejas, sino registros básicos:</p>
+<p>En Mesopotamia, Egipto y China se llevaban cuentas de población, impuestos y cosechas.</p>
+<p>El Imperio romano realizaba censos para organizar el ejército y cobrar tributos.</p>
+<p>En esta etapa, la estadística era principalmente descriptiva y administrativa.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 15%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 13%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Civilización</strong></td>
+<td></td>
+<td><strong>Uso de la estadística</strong></td>
+<td></td>
+<td><strong>Finalidad</strong></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Mesopotamia</td>
+<td></td>
+<td>Registro de comercio y agricultura</td>
+<td></td>
+<td>Control económico</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Egipto</td>
+<td></td>
+<td>Censos y control de cosechas</td>
+<td></td>
+<td>Organización del Estado</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>China</td>
+<td></td>
+<td>Conteo de población y soldados</td>
+<td></td>
+<td>Administración imperial</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Censo romano</td>
+<td></td>
+<td>Registro de habitantes y riquezas</td>
+<td></td>
+<td>Cobro de impuestos y control militar</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>2. <strong>Nacimiento de la probabilidad (siglos XVII–XVIII)</strong></p>
+<p>La estadística moderna comienza con el estudio del azar:</p>
+<p>Blaise Pascal y Pierre de Fermat desarrollaron la teoría de la probabilidad al analizar juegos de azar.</p>
+<p>Jakob Bernoulli formuló la Ley de los grandes números.</p>
+<p>&nbsp;Aquí surge la idea de que los fenómenos aleatorios pueden estudiarse matemáticamente.</p>
+<p>tabla</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 13%">
+<col style="width: 15%">
+<col style="width: 13%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Época</strong></td>
+<td></td>
+<td><strong>Características principales</strong></td>
+<td></td>
+<td><strong>Aportes importantes</strong></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Civilizaciones antiguas</td>
+<td></td>
+<td>Registro de población, impuestos y cosechas</td>
+<td></td>
+<td>Nacen los censos y conteos</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Edad Media</td>
+<td></td>
+<td>Control de tierras y bienes</td>
+<td></td>
+<td>Registros administrativos</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Siglos XVII y XVIII</td>
+<td></td>
+<td>Desarrollo de la probabilidad</td>
+<td></td>
+<td>Estudios sobre juegos de azar</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Siglo XIX</td>
+<td></td>
+<td>Aplicación científica</td>
+<td></td>
+<td>Distribución normal y análisis social</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Siglo XX</td>
+<td></td>
+<td>Consolidación de la estadística moderna</td>
+<td></td>
+<td>Inferencia estadística y experimentación</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Siglo XXI</td>
+<td></td>
+<td>Uso tecnológico y digital</td>
+<td></td>
+<td>Big Data e inteligencia artificial</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;3. <strong>Desarrollo científico (siglos XVIII–XIX)</strong></p>
+<p>La estadística se vuelve una herramienta científica:</p>
+<p>Carl Friedrich Gauss introduce la distribución normal (campana de Gauss).</p>
+<p>Adolphe Quetelet aplica la estadística a fenómenos sociales (como la “media” del ser humano).</p>
+<p>&nbsp;La estadística empieza a utilizarse en astronomía, física y ciencias sociales.</p>
+<p>&nbsp;4. <strong>Estadística moderna (siglo XX)</strong></p>
+<p>Se consolida como disciplina científica: Ronald A. Fisher desarrolla métodos como el análisis de varianza (ANOVA).</p>
+<p>Karl Pearson introduce la correlación y el método estadístico moderno.</p>
+<p>&nbsp;Nacen dos ramas clave:</p>
+<ul>
+<li><p>Estadística descriptiva (organiza datos)</p></li>
+<li><p>Estadística inferencial (saca conclusiones)</p></li>
+</ul>
+<p><img src="images/clipboard-1937448989.png" class="img-fluid"></p>
+<p>&nbsp;5. <strong>Era actual (siglo XXI)</strong></p>
+<p>Hoy la estadística está en el centro de la tecnología:</p>
+<p>Uso de Big Data y aprendizaje automático</p>
+<p>Aplicaciones en medicina, economía, redes sociales e inteligencia artificial</p>
+<p>Procesamiento de enormes volúmenes de información</p>
+<p>La estadística es esencial para tomar decisiones basadas en datos.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 16%">
+<col style="width: 6%">
+<col style="width: 62%">
+<col style="width: 6%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Área</strong></td>
+<td></td>
+<td><strong>Aplicación</strong></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Medicina</td>
+<td></td>
+<td>Estudios clínicos y control de enfermedades</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Economía</td>
+<td></td>
+<td>Análisis financiero y mercados</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Educación</td>
+<td></td>
+<td>Resultados académicos</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Empresas</td>
+<td></td>
+<td>Estudios de ventas y marketing</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Tecnología</td>
+<td></td>
+<td>Inteligencia artificial y Big Data</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Gobierno</td>
+<td></td>
+<td>Censos y políticas públicas</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="variables" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> .Variables</h1>
+<p>VARIABLES, CLASES Y ESCALAS DE MEDICIÓN</p>
+<p>Enfoque en la Administración Pública</p>
+<ol type="1">
+<li>CONCEPTO DE VARIABLE</li>
+</ol>
+<p>Una <strong>variable</strong> es una característica, propiedad o aspecto que puede cambiar o tomar diferentes valores dentro de una investigación o estudio estadístico.</p>
+<p>En la administración pública, las variables permiten analizar información relacionada con:</p>
+<ul>
+<li>ciudadanos,</li>
+<li>servicios públicos,</li>
+<li>presupuesto,</li>
+<li>educación,</li>
+<li>salud,</li>
+<li>empleo,</li>
+<li>seguridad,</li>
+<li>entre otros.</li>
+</ul>
+<p>Ejemplos en administración pública</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Situación</th>
+<th>Variable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Estudio sobre empleo municipal</td>
+<td>Número de empleados</td>
+</tr>
+<tr class="even">
+<td>Encuesta de satisfacción ciudadana</td>
+<td>Nivel de satisfacción</td>
+</tr>
+<tr class="odd">
+<td>Análisis financiero</td>
+<td>Presupuesto anual</td>
+</tr>
+<tr class="even">
+<td>Evaluación educativa</td>
+<td>Número de estudiantes</td>
+</tr>
+<tr class="odd">
+<td>Estudio de salud pública</td>
+<td>Cantidad de pacientes atendidos</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="1">
+<li>CLASES DE VARIABLES</li>
+</ol>
+<p>Las variables se clasifican en <strong>cualitativas</strong> y <strong>cuantitativas</strong>.</p>
+<p>A. VARIABLES CUALITATIVAS</p>
+<p>Son aquellas que describen cualidades o características y no se expresan con números.</p>
+<p>Tipos de variables cualitativas</p>
+<ol type="1">
+<li>Nominales</li>
+</ol>
+<p>Clasifican datos en categorías sin orden específico.</p>
+<p>Ejemplos en administración pública</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Categorías</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tipo de servicio público</td>
+<td>Salud, educación, agua</td>
+</tr>
+<tr class="even">
+<td>Estado civil de funcionarios</td>
+<td>Soltero, casado, viudo</td>
+</tr>
+<tr class="odd">
+<td>Dependencia administrativa</td>
+<td>Hacienda, Planeación, Gobierno</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="1">
+<li>Ordinales</li>
+</ol>
+<p>Presentan categorías con un orden o jerarquía.</p>
+<p>Ejemplos</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Categorías</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nivel de satisfacción ciudadana</td>
+<td>Malo, regular, bueno</td>
+</tr>
+<tr class="even">
+<td>Clasificación del desempeño laboral</td>
+<td>Bajo, medio, alto</td>
+</tr>
+<tr class="odd">
+<td>Nivel de riesgo municipal</td>
+<td>Bajo, moderado, alto</td>
+</tr>
+</tbody>
+</table>
+<p>B. VARIABLES CUANTITATIVAS</p>
+<p>Se expresan mediante números y permiten realizar operaciones matemáticas.</p>
+<p>Tipos de variables cuantitativas</p>
+<ol type="1">
+<li>Discretas</li>
+</ol>
+<p>Toman valores enteros.</p>
+<p>Ejemplos</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Número de empleados públicos</td>
+<td>150 funcionarios</td>
+</tr>
+<tr class="even">
+<td>Cantidad de computadores</td>
+<td>80 equipos</td>
+</tr>
+<tr class="odd">
+<td>Número de usuarios atendidos</td>
+<td>500 personas</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="1">
+<li>Continuas</li>
+</ol>
+<p>Pueden tomar cualquier valor decimal.</p>
+<p>Ejemplos</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tiempo de atención al ciudadano</td>
+<td>12,5 minutos</td>
+</tr>
+<tr class="even">
+<td>Presupuesto ejecutado</td>
+<td>$1.250,75 millones</td>
+</tr>
+<tr class="odd">
+<td>Temperatura en oficinas públicas</td>
+<td>23,4 °C</td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li>ESCALAS DE MEDICIÓN</li>
+</ol>
+<p>Las escalas de medición permiten clasificar y analizar las variables según sus características.</p>
+<p>A. ESCALA NOMINAL</p>
+<p>Clasifica datos en categorías sin orden.</p>
+<p>Características</p>
+<ul>
+<li>No tiene jerarquía.</li>
+<li>Solo identifica grupos.</li>
+<li></li>
+</ul>
+<p>Ejemplos en administración pública</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Categorías</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tipo de impuesto</td>
+<td>Predial, industria y comercio</td>
+</tr>
+<tr class="even">
+<td>Género de funcionarios</td>
+<td>Masculino, femenino</td>
+</tr>
+<tr class="odd">
+<td>Secretaría municipal</td>
+<td>Salud, educación, hacienda</td>
+</tr>
+</tbody>
+</table>
+<p>B. ESCALA ORDINAL</p>
+<p>Clasifica datos con un orden establecido.</p>
+<p>Características</p>
+<ul>
+<li>Existe jerarquía.</li>
+<li>No se puede medir distancia exacta entre categorías.</li>
+</ul>
+<p>Ejemplos</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Orden</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Calidad del servicio</td>
+<td>Mala, regular, buena</td>
+</tr>
+<tr class="even">
+<td>Nivel educativo</td>
+<td>Primaria, secundaria, universidad</td>
+</tr>
+<tr class="odd">
+<td>Prioridad de proyectos</td>
+<td>Baja, media, alta</td>
+</tr>
+</tbody>
+</table>
+<p>C. ESCALA DE INTERVALO</p>
+<p>Tiene orden y distancia entre valores, pero no posee cero absoluto.</p>
+<p>Características</p>
+<ul>
+<li>Permite sumar y restar.</li>
+<li>El cero no significa ausencia total.</li>
+</ul>
+<p>Ejemplos</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temperatura en oficinas</td>
+<td>20°C, 25°C</td>
+</tr>
+<tr class="even">
+<td>Año de creación de entidades</td>
+<td>1990, 2005</td>
+</tr>
+</tbody>
+</table>
+<p>ESCALA DE RAZÓN</p>
+<p>Posee orden, distancia y cero absoluto.</p>
+<p>Características</p>
+<ul>
+<li>Permite todas las operaciones matemáticas.</li>
+<li>El cero indica ausencia total.</li>
+</ul>
+<p>Ejemplos en administración pública</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Presupuesto municipal</td>
+<td>$0 a millones de pesos</td>
+</tr>
+<tr class="even">
+<td>Número de ciudadanos atendidos</td>
+<td>0, 100, 500</td>
+</tr>
+<tr class="odd">
+<td>Salario de funcionarios</td>
+<td>$0 en adelante</td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="1">
+<li>RESUMEN GENERAL</li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Concepto</th>
+<th>Definición</th>
+<th>Ejemplo en administración pública</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Variable</td>
+<td>Característica que puede cambiar</td>
+<td>Presupuesto</td>
+</tr>
+<tr class="even">
+<td>Variable cualitativa</td>
+<td>Describe cualidades</td>
+<td>Tipo de servicio</td>
+</tr>
+<tr class="odd">
+<td>Variable cuantitativa</td>
+<td>Expresa cantidades</td>
+<td>Número de empleados</td>
+</tr>
+<tr class="even">
+<td>Escala nominal</td>
+<td>Categorías sin orden</td>
+<td>Secretarías</td>
+</tr>
+<tr class="odd">
+<td>Escala ordinal</td>
+<td>Categorías con orden</td>
+<td>Nivel de satisfacción</td>
+</tr>
+<tr class="even">
+<td>Escala intervalo</td>
+<td>Valores con distancia</td>
+<td>Temperatura</td>
+</tr>
+<tr class="odd">
+<td>Escala razón</td>
+<td>Valores con cero absoluto</td>
+<td>Salario</td>
+</tr>
+</tbody>
+</table>
+<ol start="5" type="1">
+<li>IMPORTANCIA EN LA ADMINISTRACIÓN PÚBLICA</li>
+</ol>
+<p>Las variables y escalas de medición son fundamentales porque permiten:</p>
+<ul>
+<li>realizar censos y encuestas,</li>
+<li>evaluar políticas públicas,</li>
+<li>medir calidad de servicios,</li>
+<li>controlar presupuestos,</li>
+<li>analizar indicadores sociales y económicos,</li>
+<li>apoyar la toma de decisiones gubernamentales.</li>
+</ul>
+<p>Gracias a la estadística, las entidades públicas pueden planear mejor sus recursos y mejorar la atención a la ciudadanía.</p>
+</section>
+<section id="taller-1_variables" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> .Taller 1_Variables</h1>
+<p>TALLER 1B CLASIFICACIÓN DE VARIABLES</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th style="text-align: center;">Nominal</th>
+<th style="text-align: center;">Ordinal</th>
+<th style="text-align: center;">Discreta</th>
+<th style="text-align: center;">Continua</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Calidad del servicio público (deficiente, regular, bueno, excelente)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Cantidad de energía consumida (en MW)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="odd">
+<td>Cantidad de recursos naturales consumidos (en toneladas)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="even">
+<td>Categoría de proyecto (infraestructura, social, ambiental)</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Clasificación de entidad pública (central, descentralizada)</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Complejidad de los trámites (simple, moderada, compleja)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Crecimiento económico anual (en %)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="even">
+<td>Departamento de trabajo (finanzas, recursos humanos, etc.)</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Gastos operativos mensuales (en miles)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="even">
+<td>Grado de cumplimiento de las regulaciones (nulo, parcial, completo)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Grado de innovación en políticas (tradicional, moderada, innovadora)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Grado de satisfacción de los ciudadanos (muy insatisfecho, insatisfecho, satisfecho, muy satisfecho)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Índice de pobreza (en %)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="even">
+<td>Índice de satisfacción ciudadana (en %)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="odd">
+<td>Modalidad de adjudicación (directa, licitación, concurso)</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Nivel de acceso a servicios públicos (limitado, moderado, amplio)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Nivel de deuda pública (en millones)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="even">
+<td>Nivel de experiencia del personal (básico, intermedio, avanzado)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Nivel de riesgo de proyectos (bajo, medio, alto)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Nivel de urgencia de las solicitudes (bajo, medio, alto)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Actas levantadas</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Número de auditorías internas</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Número de comisiones creadas</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Número de contratos adjudicados</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Número de días de trabajo perdidos por huelga</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Número de empleados en una oficina</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Número de expedientes archivados</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Número de inspecciones realizadas</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Número de licencias emitidas</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Número de propuestas recibidas</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Número de proyectos completados</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Número de quejas recibidas</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Número de reuniones realizadas</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Número de sanciones impuestas</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Número de solicitudes de información</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Porcentaje de cumplimiento de metas</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="odd">
+<td>Porcentaje de inversión en infraestructura</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="even">
+<td>Presupuesto anual asignado (en millones)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="odd">
+<td>Prioridad de los proyectos (baja, media, alta)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Régimen de seguridad social (contributivo, subsidiado)</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Salario promedio de los empleados (en miles)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="even">
+<td>Sector gubernamental (educación, salud, transporte, etc.)</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Tasa de criminalidad por 1000 habitantes</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="even">
+<td>Tasa de desempleo en la región (en %)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="odd">
+<td>Tasa de rotación de personal (en %)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="even">
+<td>Tiempo promedio de respuesta a solicitudes (en días)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr class="odd">
+<td>Tipo de ciudadano atendido (residente, no residente)</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Tipo de contrato (temporal, indefinido, por obra)</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Tipo de documentación (oficial, no oficial)</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Tipo de servicio público (agua, electricidad, etc.)</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<section id="resumen-general" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="resumen-general"><span class="header-section-number">4.1</span> Resumen General</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 45%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo de Variable</th>
+<th>Característica</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nominal</td>
+<td>Categorías sin orden</td>
+<td>Tipo de contrato</td>
+</tr>
+<tr class="even">
+<td>Ordinal</td>
+<td>Categorías con jerarquía</td>
+<td>Nivel de riesgo</td>
+</tr>
+<tr class="odd">
+<td>Discreta</td>
+<td>Valores enteros contables</td>
+<td>Número de empleados</td>
+</tr>
+<tr class="even">
+<td>Continua</td>
+<td>Valores medibles con decimales</td>
+<td>Presupuesto anual</td>
+</tr>
+</tbody>
+</table>
+<p><u><strong>Conceptos clave:</strong></u></p>
+<p><u><em>Variables Nominales:</em></u> &nbsp;Categorías sin orden: tipo, clase o grupo</p>
+<p>Ejemplos:</p>
+<p>+ categoría de proyecto-</p>
+<p>+ Clasificación de entidad pública.</p>
+<p>+ Departamento de trabajo.</p>
+<p>+ Tipo de ciudadano, tipo de contrato, tipo de documentación, tipo de servicio.</p>
+<p><u><em>Variables Ordinales:</em></u> &nbsp;Categorías con orden o jerarquía</p>
+<p>Ejemplos:</p>
+<p>+ Calidad del servicio, complejidad de trámites.</p>
+<p>+ Grado de cumplimiento, grado de innovación, grado de satisfacción.</p>
+<p>+ Nivel de acceso, nivel de experiencia, nivel de riesgo, nivel de urgencia.</p>
+<p>+ Prioridad de proyectos.</p>
+<p><u><em>Variables Discretas:</em></u> &nbsp;Se cuentan, valores enteros exactos</p>
+<p>&nbsp;Ejemplos:</p>
+<p>+ Actas levantadas, número de auditorías, comisiones, contratos.</p>
+<p>+ Número de días perdidos, empleados, expedientes.</p>
+<p>+ Inspecciones, licencias, propuestas, proyectos completados.</p>
+<p>+ Quejas, reuniones, sanciones, solicitudes de información.</p>
+<p><u><em>Variables Continuas:</em></u> &nbsp;Se miden, aceptan decimales y fracciones</p>
+<p>- Ejemplos:</p>
+<p>+&nbsp; Cantidad de energía, recursos naturales consumidos</p>
+<p>+ Crecimiento económico, gastos operativos</p>
+<p>+ Índices de pobreza y satisfacción</p>
+<p>+ Nivel de deuda, porcentajes de cumplimiento e inversión</p>
+<p>+ Presupuesto, salario promedio</p>
+<p>+ Tasas (criminalidad, desempleo, rotación)</p>
+<p>+ Tiempo promedio de respuesta.</p>
+</section>
+</section>
+<section id="taller-de-conceptos-fundamentales-de-la-estadística" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> <strong>.Taller de Conceptos Fundamentales de la Estadística</strong></h1>
+<p><strong>3.</strong> Ilustrar con ejemplos lo que se entiende por población, población finita, población infinita, muestra, característica, variable.</p>
+<p>RTA: Población: Es el conjunto total de elementos, individuos o eventos sobre los cuales se desea obtener información.</p>
+<p>Ej: &nbsp;Todos los estudiantes de una universidad.</p>
+<p>Población finita: Una población que tiene un número limitado y contable de elementos.</p>
+<p>Ej: &nbsp;Todos los empleados de una empresa X.</p>
+<p>Población infinita: &nbsp;Una población tan grande que no puede contarse o que conceptualmente, es ilimitada.</p>
+<p>Ej:&nbsp; Número de lanzamientos posibles de una moneda, dado.</p>
+<p>Muestra: Es un subconjunto representativo de la población, seleccionado para su estudio con el fin de inferir características sobre la población completa.</p>
+<p>Ej: 10 estudiantes elegidos de un salón.</p>
+<p>Característica: Edad de los estudiantes.</p>
+<p>Variable: La edad (puede cambiar en cada persona).</p>
+<p><strong>4.&nbsp;&nbsp; Mediante ejemplos, explicar la diferencia entre la estadística descriptiva y la estadística inductiva.</strong></p>
+<p><strong>RTA:</strong> Estadística descriptiva vs.&nbsp;inductiva</p>
+<p>Descriptiva: Se encarga de organizar y mostrar datos (ej: promedio de notas de un curso).</p>
+<p>Inductiva (inferencial): Sirve para &nbsp;sacar conclusiones generales &nbsp;a partir de una muestra (ej: con una muestra, decir cómo le va a toda la universidad).</p>
+<p><strong>5.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ¿Por qué es útil la estadística en el campo para el cual se está preparando?</strong></p>
+<p><strong>RTA:</strong> Sirve para tomar decisiones, analizar datos, entender problemas sociales, económicos o de salud, y planificar soluciones.</p>
+<p><strong>6.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dar&nbsp;&nbsp;&nbsp; como&nbsp;&nbsp;&nbsp; mínimo&nbsp;&nbsp;&nbsp; tres&nbsp;&nbsp;&nbsp; ejemplos&nbsp;&nbsp; de&nbsp;&nbsp;&nbsp; fenómenos&nbsp;&nbsp;&nbsp; económicos, considerados dentro del campo de la investigación estadística.</strong></p>
+<p><strong>RTA:</strong></p>
+<p>Inflación</p>
+<p>Desempleo</p>
+<p>Precio de productos</p>
+<p><strong>7.&nbsp;&nbsp; Dar tres ejemplos de fenómenos no considerados dentro del campo de la estadística.</strong></p>
+<p><strong>RTA:</strong> El resultado de un solo examen</p>
+<p>La estatura de una sola persona</p>
+<p>Un evento único (ej: un accidente específico)</p>
+<p><strong>8.&nbsp;&nbsp;&nbsp; “La estadística estudia el comportamiento de fenómenos colectivos y nunca de una observación individual”. Comentar este principio.</strong></p>
+<p><strong>RTA:</strong> La estadística estudia grupos (colectivos), no casos individuales, porque busca patrones generales.</p>
+<p><strong>9.&nbsp;&nbsp;&nbsp; Señalar el literal que más concuerde con cada una de las siguientes aseveraciones:</strong></p>
+<p>9.1&nbsp; Una buena muestra industrial debe ser:</p>
+<p>a)&nbsp; Pequeña.</p>
+<p>b)&nbsp; Grande.</p>
+<p>c)&nbsp; <strong>Representativa de la población objetivo</strong>.</p>
+<p>d)&nbsp; Incluir sólo los establecimientos grandes.</p>
+<p>9.2&nbsp; La clasificación de los establecimientos dedicados al comercio al detal se hace teniendo en cuenta:</p>
+<p>a)&nbsp; Su función.</p>
+<p>b)&nbsp; <u><strong>El valor de las ventas.</strong></u></p>
+<p>c)&nbsp; El valor de la producción.</p>
+<p>d)&nbsp; El valor del trabajo realizado.</p>
+<p>9.3&nbsp; Una población infinita es aquélla en donde:</p>
+<p>a)&nbsp; El número de elementos está completamente delimitado.</p>
+<p>b)&nbsp; El número de elementos pasa de 1.000.</p>
+<p>c)&nbsp; El número de elementos está escondido.</p>
+<p>d)&nbsp; <u><strong>El número de elementos no está delimitado.</strong></u></p>
+<p><strong>10.&nbsp; Contestar verdadero o falso, según el caso:</strong></p>
+<p>a)&nbsp; La palabra población, significa en la metodología estadística lo mismo que en cualquier otra disciplina. <strong>(FALSO)</strong></p>
+<p>b)&nbsp;&nbsp; La teoría estadística es de naturaleza general y puede aplicarse a cualquier campo del conocimiento. <strong>(VERDADERO)</strong></p>
+<p>c)&nbsp; A las medidas que se obtienen de una muestra, se les da el nombre de parámetros, mientras que a las obtenidas de una población se les denomina estadígrafos. (<strong>FALSO)</strong></p>
+<p>d)&nbsp; Se conoce como fuente primaria, aquella información que se obtuvo inicialmente, es decir directamente de la persona, empresa o entidad investigada. <strong>(VERDADERO)</strong></p>
+<p>e)&nbsp; Una muestra aleatoria, es aquélla en la cual ciertos elementos tienen mayor posibilidad de otros de ser seleccionados. <strong>(FALSO)</strong></p>
+<p>.</p>
+<p><strong>11.&nbsp; Señalar el literal más adecuado para las siguientes observaciones:</strong></p>
+<p>11.1&nbsp; La investigación preliminar permite:</p>
+<p>a)&nbsp; <strong>Establecer la hipótesis.</strong></p>
+<p>b)&nbsp; Determinar la muestra.</p>
+<p>c)&nbsp; Coordinar el personal de campo.</p>
+<p>d)&nbsp; Ninguna de las anteriores.</p>
+<p>11.2&nbsp; Antes que nada, la investigación estadística requiere:</p>
+<p>a)&nbsp; Que exista un objetivo.</p>
+<p>b)&nbsp; Que se hayan trazado planes.</p>
+<p>c)&nbsp; <strong>Que se tenga un problema.</strong></p>
+<p>d)&nbsp; Ninguna de los anteriores.</p>
+<p>11.3&nbsp; El costo de una encuesta, por correo, es generalmente:</p>
+<p>a)&nbsp; Igual al de una encuesta por medio de entrevistas personales.</p>
+<p>b)&nbsp; Mayor al de una encuesta por medio de entrevistas personales.</p>
+<p>c)&nbsp; <strong>Menor al de</strong> <strong>una encuesta por medio de entrevistas personales.</strong></p>
+<p>d)&nbsp;&nbsp; Imposible de medir en relación con el costo de una encuesta por medio de entrevistas personales.</p>
+<p>11.4&nbsp; En el diseño del cuestionario, las preguntas más difíciles deben colocarse:</p>
+<p>a)&nbsp; Al principio, para salir inmediatamente de la parte más difícil.</p>
+<p>b)&nbsp; En el centro para que sean precedidas y seguidas por preguntas fáciles.</p>
+<p>c) <strong>Al final, luego que se haya establecido un clima de confianza, al comenzar por las más fáciles hasta llegar a las difíciles.</strong></p>
+<p>d)&nbsp; Ninguna de las anteriores.</p>
+<p><strong>12.&nbsp; Contestar verdadero o falso, según el caso:</strong></p>
+<p>a)&nbsp; Código es la representación cualitativa de un hecho cuantitativo. <strong>(FALSO)</strong></p>
+<p>b)&nbsp; Después de elaborar el formulario se define el objetivo de la investigación. <strong>(FALSO)</strong></p>
+<p>c)&nbsp; Al recolectar información por medio de entrevistadores se tiene la ventaja de que estos pueden observar el sitio de la operación que se está llevando a cabo<strong>. (VERDADERO)</strong></p>
+<p>d)&nbsp;&nbsp;&nbsp; Se conoce como fuente primaria, aquella que obtuvo inicialmente la información directamente de la persona o entidad. <strong>(VERDADERO)</strong></p>
+<p>e)&nbsp;&nbsp; Al diseñar un cuestionario no es de gran importancia la forma de hacer la pregunta, siempre que ésta sea clara.<strong>( FALSO)</strong></p>
+<p>f)&nbsp;&nbsp; No hay posibilidad alguna de que en una encuesta, por correo, se interpreten mal las preguntas de un cuestionario, siempre y cuando la persona que la reciba sepa leer. <strong>(FALSO)</strong></p>
+<p>g)&nbsp;&nbsp;&nbsp; El examen de la documentación y metodología se efectúa después de tabulada la información. <strong>(FALSO)</strong></p>
+<p><strong>13.&nbsp; Se ha dicho que en una investigación se consideran tres etapas; las que a su vez se subdividen en otras fases. ¿Cuáles son? ¿Podría usted reagrupar los titulares de este capítulo en un índice de temas de acuerdo con estas etapas?</strong></p>
+<p><strong>RTA: PLANEACIÒN.</strong></p>
+<p><strong>RECOLECCIÒN DE DATOS.</strong></p>
+<p><strong>ANALISIS E INTERPRETACIÒN.</strong></p>
+<p><strong>14.&nbsp;&nbsp; Mencionar algunos aspectos técnicos y materiales que deben tenerse en cuenta en el diseño de un formulario.</strong></p>
+<p><strong>RTA:</strong> Claridad en preguntas</p>
+<p>Orden lógico</p>
+<p>Lenguaje sencillo</p>
+<p>Diseño organizado</p>
+<p><strong>15.&nbsp; Un ejemplo de características cualitativa pueden ser datos sobre:</strong></p>
+<p>a)&nbsp; Salarios</p>
+<p>b)&nbsp; Pulsaciones por minuto</p>
+<p>c)&nbsp; Gasto mensual en alimentación.</p>
+<p>d)&nbsp; <strong>Ocupación</strong></p>
+<p>e)&nbsp; Temperatura.</p>
+<p><strong>16.&nbsp; Una muestra es aleatoria cuando las unidades se seleccionan:</strong></p>
+<p>a)&nbsp; En forma caprichosa.</p>
+<p>b)&nbsp; Por conveniencia.</p>
+<p>c)&nbsp; A través de un censo.</p>
+<p>d)&nbsp; En forma repetitiva.</p>
+<p>e)&nbsp; <strong>De tal manera que todas tengan la misma posibilidad.</strong></p>
+<p><strong>17.&nbsp; Por población o universo se entiende:</strong></p>
+<p>a)&nbsp; Un recuento de unidades.</p>
+<p>b)&nbsp; Un conjunto de seres humanos.</p>
+<p>c)&nbsp; Un conjunto de datos.</p>
+<p>d)&nbsp; <strong>Un conjunto de medidas o el recuento de todas las unidades que tienen una característica común</strong>.</p>
+<p>e)&nbsp; Ninguna de las anteriores.</p>
+<p><strong>18.&nbsp;&nbsp;&nbsp; Cualquier medida aplicada a la característica de las unidades en la población se denomina:</strong></p>
+<p>a)&nbsp; <strong>Parámetro.</strong></p>
+<p>b)&nbsp; Estimador.</p>
+<p>c)&nbsp; Estadístico.</p>
+<p>d)&nbsp; Variable.</p>
+<p>e)&nbsp; Población.</p>
+<p><strong>19.&nbsp; Dentro de los hechos o fenómenos que no caen dentro del campo de la estadística están:</strong></p>
+<p>a)&nbsp; Los de frecuente repetición.</p>
+<p>b)&nbsp; Los de distinta frecuencia.</p>
+<p>c)&nbsp; Los colectivos.</p>
+<p>d)&nbsp; <strong>Los individuales.</strong></p>
+<p>e)&nbsp; Los cualitativos que pueden cuantificarse.</p>
+<p><strong>20.&nbsp; La estadística descriptiva tiene como objetivo:</strong></p>
+<p>a)&nbsp; Probar la significación de los resultados.</p>
+<p>b)&nbsp; Ser herramienta indispensable en el muestreo.</p>
+<p>c)&nbsp; Descubrir las causas que originan el hecho.</p>
+<p>d)&nbsp; Lograr conclusiones más allá de las muestras.</p>
+<p>e)&nbsp; <strong>Efectuar comparaciones sin sacar conclusiones de tipo más general.</strong></p>
+<p><strong>21.&nbsp; Se debe responder verdadero o falso, según el enunciado:</strong></p>
+<p>a)&nbsp; Parámetro, es el resultado al aplicar una medida a las características de las unidades de una población.<strong>(VERDADERO)</strong></p>
+<p>b)&nbsp;&nbsp; El recuento de los empleados de una empresa, de acuerdo al cargo, es un ejemplo de características cuantitativas.<strong>(FALSO)</strong></p>
+<p>c)&nbsp; La estadística descriptiva, es el “estudio” de una muestra para hacer estimaciones acerca de los valores estadísticos de la población, de la cual se tomó la muestra.&nbsp; <strong>(FALSO)</strong></p>
+<p>d)&nbsp; Una muestra aleatoria significa que, cada elemento tiene una probabilidad diferente al ser seleccionado.<strong>(FALSO)</strong></p>
+<p>e)&nbsp; La inferencia, es un ordenamiento sistemático de la información en cuadros y gráficas que observamos en las diferentes publicaciones e informes<strong>.(FALSO)</strong></p>
+<p><strong>22.&nbsp; Explique brevemente los siguientes puntos:</strong></p>
+<p>a)&nbsp;&nbsp;&nbsp;&nbsp; Factores o impedimentos que obligan a realizar una investigación parcial, en vez de una investigación total.</p>
+<p>RTA: FALTA DE TIEMPO.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; COSTOS ALTOS.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; POBLACIÒN MUY&nbsp; GRANDE.</p>
+<p><strong>23.&nbsp;&nbsp; En los tres (3) ejemplos siguientes, determinar en cada uno de ellos</strong></p>
+<p><strong>¿cuál es la población? ¿cuál es la muestra? ¿cuál es la unidad? ¿cuál es la característica? ¿cuál es cualitativa o cuantitativa? ¿cuál de las variables es discreta o continua?</strong></p>
+<p>a)&nbsp; <u><strong>Se realiza un estudio en 350 hogares de la clase media de la ciudad Bellavista para conocer el tipo de aceite o grasa usada en la cocina. Los resultados fueron: 130 hogares utilizan el ajonjolí; maíz en 90 hogares; girasol en 75 hogares; etc.</strong></u></p>
+<p><strong>RTA: POBLACIÒN: HOGARES DE CLASE MEDIA DE LA CIUDAD DE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; BELLAVISTA.</strong></p>
+<p><strong>MUESTRA 350 HOGARES SELECCIONADOS.</strong></p>
+<p><strong>UNIDAD: CADA HOGAR.</strong></p>
+<p><strong>CARACTERISTICA: TIPO DE ACEITE O GRASA USADA-</strong></p>
+<p><strong>VARIABLE: CUALITATIVA, PORQUE DESCRIBE CATEGORIAS NO NÙMEROS.</strong></p>
+<p>b) El laboratorio de control de calidad de una empresa realiza un test de rapidez de acción de un pesticida de jardín, en 50 plantas infestadas. Los resultados fueron observados cada hora, habiéndose obtenido algunos datos del número de plantas totalmente libres de plaga, después de los períodos de tiempo que se indican: 6 horas, 6 plantas; 7 horas, 9 plantas; 8 horas, 5 plantas; etc.</p>
+<p>RTA: POBLACIÒN: TODAS LAS PLANTAS QUE PODRIAN SER TRATADAS CON ESE PESTICIDA.</p>
+<p>MUESTRA: 50MPLANTAS INFECTADAS.</p>
+<p>UNIDAD: CADA PLANTA.</p>
+<p>CARACTERISTICA: TIEMPO EN QUE LA PLANTA QUEDA LIBRE DE PLAGA O NÙMERO DE PLANTAS LIMPIAS POR TIEMPO.</p>
+<p>TIPO DE VARIABLE: CUANTITATIVA.</p>
+<p>CLASIFICACIÒN: EL TIEMPO HORAS. CONTINUA.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; EL NÙMERO DE PLANTAS LIMPIAS EN UNA VARIABLE DISCRETA PORQUE SE ENCUENTRA CON NUMEROS ENTEROS.</p>
+<p>c)&nbsp; En un plantel de 800 niños de ambos sexos, de 5 a 12 años, se realizó un test de aceptación a 20 niños, utilizando una escala de 10 puntos, para medir el grado de aceptación de un nuevo producto que fabrica la compañía Chocolatera la Avispa S.A.</p>
+<p>RTA: POBLACIÒN: 800 NIÑOS DEL PLANTEL</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; MUESTRA: 20 NIÑOS SELECCIONADOS</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; UNIDAD: CADA NIÑO.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; CARACTERSITICA: NIVEL DE ACETACIÒN DEL PRODUCTO.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; TIPO DEVARIABLE: CUANTITATIVA.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; CLASIFICACIÒN: DISCRRETA ( PORQUE SE MIDE EN UNA ESCALA DE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PUNTOS ENTEROS, COMO 1 A 10.</p>
+<p><strong>24.&nbsp; Diga brevemente qué diferencia hay entre:</strong></p>
+<p>a)&nbsp; Parámetro y estimador</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RTA: Parámetro: Es el dato real de todo el grupo completo que queremos estudiar. Como casi nunca podemos revisar a todos, este valor suele ser desconocido y es fijo, no cambia.</p>
+<p>Ejemplo: El promedio de estatura de todos los estudiantes de tu universidad.</p>
+<p>Estimador: Es el dato que calculamos cuando solo tomamos una parte pequeña del grupo. Lo usamos para imaginar o calcular cuál será el valor real. Este valor cambia si tomamos grupos distintos.</p>
+<p>Ejemplo: El promedio de estatura que sacamos midiendo solo 50 estudiantes.</p>
+<p>En resumen: Uno es el dato verdadero de todo el conjunto, y el otro es el cálculo que hacemos con una parte para acercarnos a ese dato verdadero.</p>
+<p>b)&nbsp; Atributo y variable</p>
+<p>RTA: &nbsp;Atributo: Son cualidades o características que sirven para describir algo o alguien, pero no se pueden medir ni expresar con números, solo podemos nombrarlas o clasificarlas.</p>
+<p>Ejemplo: El color del cabello, el tipo de comida que te gusta, si estás de acuerdo o no con algo.</p>
+<p>Variable: Es también una característica, pero tiene algo especial: puede cambiar de un caso a otro y sí podemos expresarla con valores o números, o bien con categorías que siguen un orden.</p>
+<p>Ejemplo: La edad, el dinero que gastas al mes, el nivel de satisfacción (de muy bajo a muy alto).</p>
+<p>En resumen: El atributo solo describe; la variable además puede cambiar y medirse.</p>
+<p>c)&nbsp; Población y muestra</p>
+<p>RTA: Población: Es todo el conjunto de personas, objetos o situaciones que nos interesan para nuestro estudio. Es el grupo total.</p>
+<p>Ejemplo: Todos los niños que viven en tu ciudad.</p>
+<p>Muestra: Es solo una parte pequeña de ese grupo total, que elegimos para estudiarla porque analizar a todos sería muy difícil, costoso o lento. Si se elige bien, lo que aprendemos de esta parte sirve para saber cómo es todo el grupo.</p>
+<p>Ejemplo: Los 20 niños que seleccionaron para probar el nuevo chocolate.</p>
+<p>En resumen: Una es el todo, la otra es una parte representativa de ese todo.</p>
+<p>d)&nbsp; Muestreo aleatorio y no aleatorio</p>
+<p>RTA: Muestreo aleatorio: Es cuando elegimos a las personas o elementos al azar, como cuando sacamos papeles de una bolsa o usamos un sorteo. Así todos tienen la misma oportunidad de ser elegidos, y el resultado suele ser más confiable.</p>
+<p>Ejemplo: Escribir el nombre de todos los niños en papeles y escoger 20 sin mirar.</p>
+<p>Muestreo no aleatorio: Es cuando elegimos según lo que nos resulte más cómodo, fácil o según nuestro criterio, no por suerte. Aquí no todos tienen la misma oportunidad de ser escogidos, y aunque es más rápido, el resultado puede ser menos exacto.</p>
+<p>Ejemplo: Escoger solo los niños que están en el parque cerca de tu casa.</p>
+<p>En resumen: Uno es elección por suerte e igualdad; el otro es elección por comodidad o decisión propia.</p>
+<p>&nbsp;¿Qué entiende usted por:</p>
+<p>a)&nbsp; Estadística</p>
+<p>RTA: Estadística: Es la herramienta que nos ayuda a recolectar información, ordenarla, mirarla con detalle y entenderla, para así tomar mejores decisiones o responder preguntas que tengamos. Está presente en casi todo: en los negocios, en la salud, en la educación y en la vida diaria.</p>
+<p>b)&nbsp; Fuentes o estadísticas primarias</p>
+<p><strong>RTA</strong>: Son toda esa información que recogemos nosotros mismos de primera mano, es decir, salimos a buscarla, registrarla y ordenarla justo para el estudio o trabajo que estamos haciendo. Al ser información creada directamente por nosotros, es muy confiable y se adapta exactamente a lo que queremos saber.</p>
+<p>Ejemplo: Hacer encuestas, tomar mediciones, realizar entrevistas o registrar datos día a día.</p>
+<p>c) Estadísticas internas y externas</p>
+<p><strong>RTA:</strong> Estadísticas internas: Son los datos que ya tiene guardados el lugar, empresa o institución donde se realiza el trabajo. Se han generado por las actividades que se han hecho a lo largo del tiempo y se pueden usar sin necesidad de salir a buscarlas.</p>
+<p>Ejemplo: Los registros de ventas, listas de empleados, informes anteriores que tiene una empresa.</p>
+<p>Estadísticas externas: Son la información que está por fuera de la organización, creada por otras personas o entidades, y que usamos porque nos sirve para completar nuestro estudio.</p>
+<p>Ejemplo: Datos del gobierno, informes de organismos especializados, publicaciones en libros o sitios web confiables.</p>
+<p>En resumen: Las internas nacen de las actividades propias; las externas vienen de fuentes ajenas.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) objetivo de la investigación.</p>
+<p><strong>RTA</strong>: Es simplemente el propósito o meta que queremos alcanzar con todo el trabajo. Responde a la pregunta ¿para qué lo hacemos? Nos guía en todo el proceso, nos dice qué información debemos buscar y nos ayuda a saber cuándo hemos terminado nuestro trabajo de manera exitosa.</p>
+<p>Ejemplo: “Saber qué tan satisfechos están los clientes” o “Conocer cuáles son los problemas más frecuentes en el servicio”.</p>
+<p>e)&nbsp; Muestreo aleatorio y no aleatorio.</p>
+<p><strong>RTA</strong>: &nbsp;Muestreo aleatorio: Es cuando elegimos a las personas o elementos al azar, como en un sorteo. De esta forma todos tienen exactamente la misma oportunidad de ser escogidos, lo que hace que los resultados sean más confiables y se parezcan mucho a la realidad de todo el grupo.</p>
+<p>Muestreo no aleatorio: Es cuando la elección se hace según lo que nos resulte más cómodo, fácil o según lo que nosotros creamos conveniente. No todos tienen las mismas posibilidades de salir elegidos, es más rápido de hacer pero hay que tener cuidado porque puede que el resultado no represente del todo la realidad.</p>
+<p>En resumen: Uno es elección por suerte e igualdad; el otro es elección por decisión o facilidad.</p>
+<p>f) Estadísticas</p>
+<p><strong>RTA:</strong> En este caso, cuando hablamos de ellas como resultados o datos: son los valores, números, cuadros, gráficos o resúmenes que obtenemos después de procesar toda la información que recogimos. Son la forma en la que vemos y entendemos de manera sencilla todo lo que hemos investigado.</p>
+<p>Ejemplo: El promedio de edad, el porcentaje de aprobación, la tabla con los resultados obtenidos.</p>
+<p>g) Fuentes o estadísticas secundarias</p>
+<p><strong>RTA:</strong> Son todos esos datos que ya han sido recogidos, organizados y publicados por otras personas o instituciones antes de que nosotros empezáramos nuestro trabajo. Nos sirven para tener antecedentes, comparar información o ahorrar tiempo, aunque debemos asegurarnos de que sean fuentes confiables.</p>
+<p>Ejemplo: Censos del país, libros, artículos científicos, bases de datos públicas, informes anuales de entidades.</p>
+<p>h) Unidad o elemento</p>
+<p>RTA: Es simplemente cada parte individual de todo lo que vas a estudiar. Es lo más pequeño que vas a observar, medir o consultar para sacar tu información. Todo tu estudio se construye mirando uno por uno estos elementos.</p>
+<p>&nbsp;En palabras sencillas: Es cada protagonista de tu trabajo.</p>
+<p>&nbsp;Ejemplo:</p>
+<p>Si tu estudio es sobre los trabajadores de una empresa → la unidad es cada trabajador.</p>
+<p>Si estudias los automóviles que pasan por una calle → la unidad es cada vehículo.</p>
+<p>i)&nbsp; Proceso de recolección</p>
+<p>RTA: Es todo el trabajo que haces para conseguir y guardar la información que necesitas. Son todos los pasos que sigues desde que decides qué datos te hacen falta, hasta que los tienes escritos o guardados de forma ordenada. Lo importante es hacerlo con cuidado para que lo que obtengas sea verdadero y útil.</p>
+<p>En palabras sencillas: Es el camino que recorres para tener tus datos en la mano.</p>
+<p>Ejemplo: Preparar tus preguntas, ir a hablar con las personas, anotar sus respuestas y organizarlas para poder analizarlas después.</p>
+<p>j)&nbsp; Encuestas y monografías</p>
+<p><strong>RTA</strong>: &nbsp;<u>Encuestas:</u> Es una forma muy práctica de obtener información nueva. Básicamente es hacer preguntas, ya sea por escrito o de palabra, a las personas, para saber qué piensan, qué hacen, qué les gusta o cuál es su situación. Es rápida y te permite reunir muchos datos en poco tiempo.</p>
+<p>&nbsp;&nbsp;&nbsp; &nbsp;En palabras sencillas: Es como tener una conversación guiada, donde haces las mismas &nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp; Ejemplo: Entregar unas hojas con preguntas para saber qué tanto les gustó el nuevo sabor &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;de chocolate.</p>
+<p><u>Monografías:</u> Es un documento donde reúnes todo lo que se sabe sobre un tema en específico. Para hacerlo revisas libros, informes, artículos y otros trabajos ya realizados, luego ordenas toda esa información, la explicas con tus propias palabras y la presentas de forma clara. Sirve para conocer el tema a fondo.</p>
+<p>&nbsp;En palabras sencillas: Es un trabajo completo y ordenado que resume todo el conocimiento que existe sobre algo que te interesa.</p>
+<p>&nbsp;Ejemplo: Un documento que explica todo sobre la historia, beneficios y producción del cacao en nuestro país.</p>
+<p>&nbsp;Diferencia corta: Con la encuesta creas información nueva; con la monografía reúnes y organizas información que ya existe.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="index_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
